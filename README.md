@@ -37,7 +37,7 @@ Five of the six circuits use the same idea: **a sensor controls the base current
 
 - When the sensor lets enough current into the base (water bridges the pads, a finger touches the wire, gas lowers the MQ sensor's resistance, flame light hits the photodiode), the transistor turns on and current flows through the load.
 - In the dark-activated light, the LDR and a fixed resistor form a voltage divider on the base. In darkness the LDR's resistance rises, so the base voltage rises and the LED turns on.
-- The traffic light is the odd one out. A 555 timer in astable mode produces a steady square wave that steps the LEDs through their states. The resistor and capacitor values set the timing (`f ≈ 1.44 / ((R1 + 2·R2)·C)`).
+- The traffic light is the odd one out. A 555 timer in astable mode produces a steady square wave on pin 3, and the resistor and capacitor values set its timing (`f ≈ 1.44 / ((R1 + 2·R2)·C)`).
 
 ## Safety note
 
@@ -49,4 +49,5 @@ These are small inconsistencies spotted while summarising the PDF. They are list
 
 - **Rain alarm.** The parts list has no transistor, but the "Testing the circuit" steps refer to one. The breadboard steps match a rain sensor *module* whose digital output (DO) drives the buzzer directly.
 - **Dark-activated light.** The objective and "Materials" mention a 100 kΩ resistor, but the wiring steps use 10 kΩ (divider) and 330 Ω (LED). The wiring steps are the ones to follow. The page still has a placeholder that reads "Insert a diagram here".
+- **Traffic light.** A single 555 output (pin 3) is only high or low, so on its own it can alternate two LEDs, not cycle red, yellow and green. A full three-light sequence is usually built by feeding the 555 clock into a CD4017 decade counter and taking the LEDs from its outputs.
 - **Gas sensor.** The text names both the MQ-2 and the MQ-5. Either works for LPG and methane, but the build should say which one was used.
